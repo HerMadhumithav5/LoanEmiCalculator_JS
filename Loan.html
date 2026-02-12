@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./Loan.css" />
+  </head>
+  <body>
+    <div class="main">
+      <h1>Loan EMI Calculator</h1>
+      <div class="inner-main">
+        <label for="amt">Loan Amount (₹)</label>
+        <input type="number" name="amt" id="amt" />
+
+        <label for="rate">Interest Rate (% per year)</label>
+        <input type="number" name="rate" id="rate" />
+
+        <label for="tenure">Loan Tenure (Years)</label>
+        <input type="number" name="tenure" id="tenure" />
+
+        <button onclick="emi()">Calculate EMI</button>
+      </div>
+      <p id="output"></p>
+    </div>
+    <script>
+      function emi() {
+        let amount = Number(document.getElementById("amt").value);
+        let rate = Number(document.getElementById("rate").value);
+        let tenure = Number(document.getElementById("tenure").value);
+
+        if (amount <= 0 || rate <= 0 || tenure <= 0) {
+          document.getElementById("output").innerText = "Enter valid inputs";
+          return;
+        }
+
+        let monthlyRate = rate / (12 * 100);
+
+        let months = tenure * 12;
+        let emi =
+          (amount * monthlyRate * Math.pow(1 + monthlyRate, months)) /
+          (Math.pow(1 + monthlyRate, months) - 1);
+
+        document.getElementById("output").innerText =
+          `Monthly EMI: ₹${emi.toFixed(2)}`;
+      }
+    </script>
+  </body>
+</html>
